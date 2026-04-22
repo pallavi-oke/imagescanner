@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageScanner Q&A - Intelligent Vision Agent</title>
+    <meta name="description" content="An intelligent AI agent that answers questions about your images with precision.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="title-area">
+                <h1>ImageScanner Q&A</h1>
+                <p class="subtitle">Upload an image and ask anything about its content.</p>
+            </div>
+            <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+        </div>
+    </header>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button id="close-settings" class="icon-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">To use the Intelligent Vision Agent, please provide your Gemini API Key. It is stored securely in your browser's local storage.</p>
+                <div class="input-group">
+                    <label for="api-key">Gemini API Key</label>
+                    <input type="password" id="api-key" placeholder="AIzaSy...">
+                </div>
+                <button id="save-settings" class="send-btn" style="margin-top: 1rem; width: 100%;">Save Key</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Left Column: Image Interaction -->
+        <section class="glass-panel" id="image-section">
+            <div class="upload-area" id="drop-zone">
+                <div class="upload-icon">📸</div>
+                <h3>Drop your image here</h3>
+                <p>or click to browse files</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+
+            <div id="image-preview-container">
+                <img id="image-preview" src="" alt="Preview">
+                <button class="remove-btn" id="remove-img" title="Remove image">✕</button>
+            </div>
+
+            <div id="image-info" style="display: none; font-size: 0.85rem; color: var(--text-secondary);">
+                <p id="file-details"></p>
+            </div>
+        </section>
+
+        <!-- Right Column: Chat Interaction -->
+        <section class="glass-panel chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    Hello! I'm your ImageScanner assistant. Upload an image on the left, and I'll help you analyze it.
+                </div>
+            </div>
+
+            <div class="chat-input-wrapper">
+                <input type="text" id="user-input" placeholder="Ask a question about the image..." autocomplete="off" disabled>
+                <button class="send-btn" id="send-btn" disabled>Send</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
